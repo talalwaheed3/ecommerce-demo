@@ -1,0 +1,49 @@
+<div class="header">
+  <div class="logo">Ecommerce Demo</div>
+  <div class="search-bar">
+    <i class="pi pi-search search-icon"></i>
+    <input pInputText type="text" placeholder="Search for something" />
+  </div>
+  
+
+
+
+<div class="p-overlay-badge" style="position: relative; display: inline-block;" *ngIf="userData.role === 'client'">
+  <p-button
+    class="flex-auto md:flex-initial white-space-nowrap"
+    label="Go to Cart"
+    icon="pi pi-shopping-cart"
+    (click)="onNavigateToCart()"
+  ></p-button>
+  <span
+    class="p-badge"
+    style="position: absolute; top: -8px; right: -8px;"
+    *ngIf="cartItemCount > 0"
+  >
+    {{ cartItemCount }}
+  </span>
+</div>
+
+
+
+
+
+
+  <div class="user">
+    <p-avatar 
+      [image]="userData.photoUrl"
+      styleClass="cursor-pointer"
+      (click)="op.toggle($event)">
+    </p-avatar>
+
+    <p-overlayPanel #op>
+      <div class="p-2">
+        <p><strong>Name:</strong> {{userData.name}}</p>
+        <p><strong>Email:</strong> {{userData.email}}</p>
+        <p><strong>Role:</strong> {{userData.role}}</p>
+      </div>
+    </p-overlayPanel>
+    <p-button label="Logout" class="ml-2" (click)="onLogout()" />
+  </div>
+</div>
+

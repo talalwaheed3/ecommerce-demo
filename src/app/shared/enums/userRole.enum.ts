@@ -1,0 +1,1 @@
+export let userRole: string = ''

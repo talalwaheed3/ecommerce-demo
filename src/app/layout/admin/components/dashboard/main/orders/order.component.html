@@ -1,0 +1,54 @@
+
+<p-table
+    #dt
+    [value]="orderDetails"
+    [rows]="10"
+    [paginator]="true"
+    [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']"
+    [tableStyle]="{ 'min-width': '75rem' }"
+    [rowHover]="true"
+    dataKey="id"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [showCurrentPageReport]="true"
+>
+    <ng-template pTemplate="caption">
+        <div class="flex align-items-center justify-content-between">
+            <h5 class="m-0">Manage orders</h5>
+            <span class="p-input-icon-left">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text" (input)="dt.filterGlobal($event, 'contains')" placeholder="Search..." />
+            </span>
+        </div>
+    </ng-template>
+    <ng-template pTemplate="header">
+        <tr>
+            <th pSortableColumn="name" style="min-width:5rem">OrderId </th>
+            <th pSortableColumn="name" style="min-width:5rem">UserId </th>
+            <th pSortableColumn="name" style="min-width:5rem">OrderItemId </th>
+            <th pSortableColumn="name" style="min-width:5rem">Product Id </th>
+            <!-- <th>Image</th> -->
+            <th pSortableColumn="price">Price </th>
+            <!-- <th pSortableColumn="category" style="min-width:10rem">Category </th> -->
+            <th pSortableColumn="category" style="min-width:5rem">Quantity Purchased</th>
+            <!-- <th pSortableColumn="category" style="min-width:10rem">Total Price </th> -->
+            <th pSortableColumn="category" style="min-width:10rem">Total Bill </th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-order>
+        <tr  *ngFor="let orderItem of order.orderItem; let index;">
+            <td>{{ order._id }}</td>
+            <td>{{ order.user_id }}</td>
+            <td>{{ orderItem._id }}</td>
+            <td>{{ orderItem.product_id }}</td>
+            <!-- <td><img [src]="order.product.image" [alt]="order.product.name" width="50" class="shadow-4" /></td> -->
+            <td>{{ orderItem.total_price }} $</td>
+            <!-- <td>{{ order.product.category }}</td> -->
+            <td>{{ orderItem.quantity }}</td>
+            <!-- <td>{{ order.orderItem.totalPrice }} $</td> -->
+            <td>{{ order.total_bill }} $</td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="summary">
+        <div class="flex align-items-center justify-content-between">In total there are {{totalOrder}} orders.</div>
+    </ng-template>
+</p-table>

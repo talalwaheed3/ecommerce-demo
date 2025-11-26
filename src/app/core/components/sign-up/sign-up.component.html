@@ -1,0 +1,66 @@
+<h1 align="center"><u>Sign Up</u></h1>
+
+<form [formGroup]="user">
+  <div class="card flex justify-content-center">
+    <div class="flex flex-column gap-1">
+      <label for="name">Name</label>
+      <input pInputText formControlName="name" />
+      <span [ngClass]="'required'" *ngIf="inputValidation('name')"
+      >*Name is required</span>
+    </div>
+  </div>
+
+  <div class="card flex justify-content-center">
+    <div class="flex flex-column gap-1">
+      <label for="email">Email</label>
+      <input pInputText formControlName="email" />
+       <span [ngClass]="'required'" *ngIf="inputValidation('email')"
+      >*Email is required</span
+    >
+    </div>
+  </div>
+
+  <div class="card flex justify-content-center">
+    <div class="flex flex-column gap-1">
+      <label for="pass">Password</label>
+      <input pInputText formControlName="pass" />
+       <span [ngClass]="'required'" *ngIf="inputValidation('pass')"
+      >*Pasword is required</span
+    >
+    </div>
+  </div>
+
+  <div class="card flex justify-content-center">
+    <div class="flex flex-column gap-1">
+      <label for="confirmPass">Confirm Password</label>
+      <input pInputText formControlName="confirmPassword" />
+      <span [ngClass]="'required'" *ngIf="inputValidation('confirmPassword')"
+      >*Confirm Password is required</span
+    ><br />
+    <span [ngClass]="'required'" *ngIf="pass !== confirmPass"
+      >*Passwords do not match</span
+    >
+    </div>
+  </div>
+
+  <div class="card flex justify-content-center">
+    <div class="flex flex-column gap-1">
+      <label for="gender">Gender</label>
+      <p-dropdown 
+    [options]="[{ gender: 'Male'}, { gender: 'Female' }]" 
+    formControlName="gender" 
+    optionLabel="gender" 
+    optionValue="gender"
+    placeholder="Select your gender" />
+    </div>
+  </div>
+
+  <div class="card flex justify-content-center">
+    <div class="flex flex-column gap-1">
+      <p-button label="Submit" class="mt-2" (click)="onSignUpSubmit()" />
+    </div>
+  </div>
+</form>
+
+
+

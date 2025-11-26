@@ -1,0 +1,30 @@
+
+<h1 align="center"><u>Login</u></h1>
+<form #loginForm="ngForm" *ngIf="isLoginUsingEmailAndPassword">
+  <div class="card flex justify-content-center">
+    <div class="flex flex-column gap-2">
+      <label for="email">Email</label>
+      <input pInputText [(ngModel)]="user.email" name="email" />
+    </div>
+  </div>
+
+  <div class="card flex justify-content-center">
+    <div class="flex flex-column gap-2">
+      <label for="pass">Password</label>
+      <input pInputText [(ngModel)]="user.password" name="password" />
+    </div>
+  </div>
+
+  <div class="card flex justify-content-center">
+    <div class="flex flex-column gap-2">
+      <p-button label="Submit" class="mt-2" (click)="onLoginSubmit()" />
+    </div>
+  </div>
+</form>
+<p-button align="center" label="Login With Email and Password" class="mt-2" (click)="isLoginUsingEmailAndPassword = !isLoginUsingEmailAndPassword " [outlined]="true" />
+<p-button align="center" label="Login With Google" class="mt-2" (click)="googleLogin()" [outlined]="true" />
+<router-outlet></router-outlet>
+
+
+
+
